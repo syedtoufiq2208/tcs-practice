@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TCS Practice Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5dc;
+      color: #4b0000;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff8e7;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #4b0000;
+    }
+    h1 {
+      text-align: center;
+      color: #4b0000;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: 2px solid #4b0000;
+      border-radius: 5px;
+      background: #fff8e7;
+      color: #4b0000;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.3s;
+    }
+    .options button.selected {
+      background: #4b0000;
+      color: #fff8e7;
+    }
+    #nextBtn {
+      background: #4b0000;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #nextBtn:hover {
+      background: #800000;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #4b0000;
+      text-align: center;
+    }
+
+     .timer-container {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    background: #f5f5dc; /* light beige */
+    color: #4b0000; /* maroon red */
+    border: 2px solid #4b0000;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(75, 0, 0, 0.3);
+  }
+
+  #timer {
+    text-shadow: 0 0 5px #4b0000;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TCS NQT Practice Test</h1>
+    <div id="quiz"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="timer-container">
+    <h3 id="timer">Time Left: 90:00</h3>
+  </div>
+
+  
+
+  <script>
+    const questions = [
+  {
+    q: "A train travels 360 km at a uniform speed. If it takes 4 hours less to cover the same distance when its speed is increased by 15 km/h, find its original speed.",
+    options: ["45 km/h", "60 km/h", "75 km/h", "90 km/h"],
+    answer: 0
+  },
+  {
+    q: "The average of five consecutive odd numbers is 35. What is the largest number?",
+    options: ["37", "39", "41", "43"],
+    answer: 1
+  },
+  {
+    q: "If 3 workers can complete a task in 12 days, how many workers are required to complete it in 4 days?",
+    options: ["6", "9", "12", "15"],
+    answer: 1
+  },
+  {
+    q: "The compound interest on Rs. 5000 at 10% per annum for 2 years is:",
+    options: ["Rs. 1000", "Rs. 1050", "Rs. 1100", "Rs. 1200"],
+    answer: 1
+  },
+  {
+    q: "A sum of money doubles itself in 5 years at simple interest. In how many years will it become four times?",
+    options: ["10", "15", "20", "25"],
+    answer: 1
+  },
+  {
+    q: "A man spends 1/3 of his salary on rent, 1/5 on food, and saves the rest. If his savings are Rs. 12,000, what is his salary?",
+    options: ["20,000", "22,500", "25,714", "30,000"],
+    answer: 2
+  },
+  {
+    q: "The average age of 40 students is 15 years. If the teacher’s age is included, the average becomes 16 years. What is the teacher’s age?",
+    options: ["40", "45", "50", "56"],
+    answer: 3
+  },
+  {
+    q: "A boat goes 12 km downstream in 3 hours and returns upstream in 4 hours. Find the speed of the boat in still water.",
+    options: ["3 km/h", "3.5 km/h", "4 km/h", "4.5 km/h"],
+    answer: 1
+  },
+  {
+    q: "A sum of Rs. 8000 is invested at 12% simple interest per annum. What will be the interest after 2 years?",
+    options: ["Rs. 1920", "Rs. 2000", "Rs. 2200", "Rs. 2400"],
+    answer: 0
+  },
+  {
+    q: "A train 120 m long crosses a pole in 12 seconds. Find its speed in km/h.",
+    options: ["30 km/h", "36 km/h", "40 km/h", "45 km/h"],
+    answer: 1
+  },
+  {
+    q: "The average of 25 numbers is 36. If the average of the first 13 numbers is 32 and the average of the last 13 numbers is 40, find the 13th number.",
+    options: ["36", "38", "40", "42"],
+    answer: 0
+  },
+  {
+    q: "A train running at 60 km/h crosses a platform in 30 seconds. If the train is 300 m long, find the length of the platform.",
+    options: ["200 m", "250 m", "300 m", "350 m"],
+    answer: 1
+  },
+  {
+    q: "The ratio of ages of A and B is 3:5. If the difference of their ages is 12 years, find B’s age.",
+    options: ["18", "20", "28", "30"],
+    answer: 3
+  },
+  {
+    q: "A sum of Rs. 5000 amounts to Rs. 6000 in 2 years at compound interest. Find the rate of interest per annum.",
+    options: ["8%", "9%", "10%", "12%"],
+    answer: 2
+  },
+  {
+    q: "The average of 7 consecutive numbers is 20. What is the largest number?",
+    options: ["22", "23", "24", "25"],
+    answer: 2
+  },
+  {
+    q: "A train 150 m long passes a man walking at 6 km/h in the same direction in 30 seconds. Find the speed of the train.",
+    options: ["36 km/h", "42 km/h", "48 km/h", "54 km/h"],
+    answer: 2
+  },
+  {
+    q: "The difference between simple interest and compound interest on Rs. 5000 at 10% per annum for 2 years is:",
+    options: ["Rs. 50", "Rs. 100", "Rs. 150", "Rs. 200"],
+    answer: 0
+  },
+  {
+    q: "A train running at 72 km/h crosses a bridge 180 m long in 15 seconds. Find the length of the train.",
+    options: ["120 m", "150 m", "180 m", "200 m"],
+    answer: 1
+  },
+  {
+    q: "The average of 10 numbers is 25. If each number is increased by 5, what will be the new average?",
+    options: ["25", "30", "35", "40"],
+    answer: 1
+  },
+  {
+    q: "A sum of Rs. 4000 amounts to Rs. 4840 in 2 years at compound interest. Find the rate of interest per annum.",
+    options: ["8%", "9%", "10%", "12%"],
+    answer: 1
+  },
+  {
+    q: "A train 180 m long crosses a man in 9 seconds. Find the speed of the train in km/h.",
+    options: ["60 km/h", "72 km/h", "80 km/h", "90 km/h"],
+    answer: 1
+  },
+  {
+    q: "The average of 50 numbers is 38. If two numbers are removed, the average becomes 37. Find the sum of the two removed numbers.",
+    options: ["100", "150", "200", "250"],
+    answer: 2
+  },
+  {
+    q: "A sum of Rs. 6000 amounts to Rs. 6600 in 2 years at simple interest. Find the rate of interest per annum.",
+    options: ["4%", "5%", "6%", "8%"],
+    answer: 1
+  },
+  {
+    q: "A train running at 90 km/h crosses a platform in 36 seconds. If the train is 300 m long, find the length of the platform.",
+    options: ["200 m", "250 m", "300 m", "350 m"],
+    answer: 2
+  },
+  {
+    q: "The average of 15 numbers is 25. If each number is multiplied by 3, what will be the new average?",
+    options: ["25", "50", "75", "100"],
+    answer: 2
+  },
+  {
+    q: "A sum of Rs. 7000 amounts to Rs. 7700 in 2 years at simple interest. Find the rate of interest per annum.",
+    options: ["6%", "7%", "8%", "9%"],
+    answer: 1
+  },
+  {
+    q: "A train 200 m long passes a man walking at 5 km/h in 20 seconds. Find the speed of the train.",
+    options: ["30 km/h", "36 km/h", "40 km/h", "45 km/h"],
+    answer: 2
+  },
+  {
+    q: "The average of 20 numbers is 45. If 5 numbers are removed, the average becomes 44. Find the sum of the 5 removed numbers.",
+    options: ["90", "100", "110", "120"],
+    answer: 2
+  },
+  {
+    q: "A sum of Rs. 9000 amounts to Rs. 10,800 in 2 years at compound interest. Find the rate of interest per annum.",
+    options: ["8%", "9%", "10%", "12%"],
+    answer: 2
+  },
+  {
+    q: "A train running at 54 km/h crosses a man in 18 seconds. Find the length of the train.",
+    options: ["250 m", "270 m", "280 m", "300 m"],
+    answer: 1
+  },
+
+  {
+    q: "Six friends A, B, C, D, E, and F are sitting in a circle facing the center. A is between D and F, B is opposite E, and C is to the immediate left of D. Who is opposite A?",
+    options: ["B", "C", "E", "F"],
+    answer: 2
+  },
+  {
+    q: "Five people are sitting in a row. P is to the left of Q, R is to the right of Q, S is to the right of R, and T is to the left of P. Who is in the middle?",
+    options: ["Q", "R", "P", "S"],
+    answer: 0
+  },
+
+  // Blood Relations
+  {
+    q: "Pointing to a man, Rina said, 'He is the father of my mother’s only son.' How is the man related to Rina?",
+    options: ["Father", "Uncle", "Brother", "Grandfather"],
+    answer: 0
+  },
+  {
+    q: "A is the brother of B. B is the sister of C. C is the son of D. How is D related to A?",
+    options: ["Father", "Mother", "Uncle", "Aunt"],
+    answer: 1
+  },
+
+  // Coding-Decoding
+  {
+    q: "If CAT is coded as DBU, then how is DOG coded?",
+    options: ["EPH", "EOG", "DPH", "EPF"],
+    answer: 0
+  },
+  {
+    q: "In a certain code, PAPER is written as QBQFS. How is PEN written in that code?",
+    options: ["QFO", "QFM", "QEN", "QFN"],
+    answer: 0
+  },
+
+  // Direction Sense
+  {
+    q: "A man walks 5 km north, then 3 km east, and finally 2 km south. How far is he from the starting point?",
+    options: ["4 km", "5 km", "6 km", "7 km"],
+    answer: 1
+  },
+  {
+    q: "Ravi starts from his house and walks 4 km west, then 3 km south, and then 2 km east. In which direction is he from his house?",
+    options: ["Southwest", "Southeast", "Northwest", "Northeast"],
+    answer: 0
+  },
+
+  // Data Sufficiency
+  {
+    q: "Question: What is the age of Rahul? Statement 1: Rahul is 5 years younger than his brother. Statement 2: His brother is 20 years old.",
+    options: ["Statement 1 alone is sufficient", "Statement 2 alone is sufficient", "Both together are sufficient", "Neither is sufficient"],
+    answer: 2
+  },
+  {
+    q: "Question: Is A taller than B? Statement 1: A is taller than C. Statement 2: C is taller than B.",
+    options: ["Statement 1 alone is sufficient", "Statement 2 alone is sufficient", "Both together are sufficient", "Neither is sufficient"],
+    answer: 2
+  },
+
+  // Syllogism
+  {
+    q: "Statements: All cats are animals. Some animals are dogs. Conclusions: I. Some cats are dogs. II. All dogs are animals.",
+    options: ["Only I follows", "Only II follows", "Both follow", "Neither follows"],
+    answer: 1
+  },
+  {
+    q: "Statements: All books are pens. No pen is pencil. Conclusions: I. No book is pencil. II. Some pens are books.",
+    options: ["Only I follows", "Only II follows", "Both follow", "Neither follows"],
+    answer: 2
+  },
+
+  // Number Series
+  {
+    q: "Find the next number in the series: 2, 6, 12, 20, ?",
+    options: ["28", "30", "32", "34"],
+    answer: 0
+  },
+  {
+    q: "Find the missing number: 3, 9, 27, ?, 243",
+    options: ["54", "81", "108", "162"],
+    answer: 1
+  },
+
+  // Cube Folding / Venn Diagrams
+  {
+    q: "If a cube is painted on all faces and then cut into 64 smaller cubes, how many cubes will have exactly one face painted?",
+    options: ["8", "16", "24", "32"],
+    answer: 2
+  },
+  {
+    q: "In a group of students, 20 study Physics, 15 study Chemistry, and 10 study both. How many study only Physics?",
+    options: ["10", "15", "20", "25"],
+    answer: 0
+  },
+
+  // Clocks and Calendars
+  {
+    q: "What is the angle between the hands of a clock at 3:30?",
+    options: ["75°", "90°", "105°", "120°"],
+    answer: 2
+  },
+  {
+    q: "If January 1, 2024 was a Monday, what day will January 1, 2025 be?",
+    options: ["Tuesday", "Wednesday", "Thursday", "Friday"],
+    answer: 1
+  },
+
+  // Assertion & Reasoning
+  {
+    q: "Assertion (A): The Earth revolves around the Sun. Reason (R): The Sun exerts gravitational force on the Earth.",
+    options: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, R is false", "A is false, R is true"],
+    answer: 0
+  },
+  {
+    q: "Assertion (A): Sound travels faster in solids than in gases. Reason (R): Solids have closely packed molecules.",
+    options: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, R is false", "A is false, R is true"],
+    answer: 0
+  },
+
+  // Statements & Conclusions
+  {
+    q: "Statement: All roses are flowers. Some flowers fade quickly. Conclusion: Some roses fade quickly.",
+    options: ["Conclusion follows", "Conclusion does not follow", "Cannot be determined", "None of these"],
+    answer: 1
+  },
+  {
+    q: "Statement: All men are mortal. Socrates is a man. Conclusion: Socrates is mortal.",
+    options: ["Conclusion follows", "Conclusion does not follow", "Cannot be determined", "None of these"],
+    answer: 0
+  },
+
+  // Mixed Reasoning
+  {
+    q: "If A + B means A is the father of B, A - B means A is the sister of B, A × B means A is the brother of B, and A ÷ B means A is the mother of B, then what does P × Q ÷ R mean?",
+    options: ["P is brother of Q and mother of R", "P is brother of Q who is mother of R", "P is father of Q and R", "P is uncle of R"],
+    answer: 1
+  },
+  {
+    q: "If in a certain code, 1 = A, 2 = B, 3 = C, and so on, what does 8-5-12-12-15 represent?",
+    options: ["HELLO", "HOUSE", "HILLS", "HEART"],
+    answer: 0
+  },
+  {
+    q: "A clock shows 9:15. What is the angle between the hour and minute hands?",
+    options: ["7.5°", "22.5°", "30°", "37.5°"],
+    answer: 1
+  },
+  {
+    q: "If 5 people can complete a job in 10 days, how many days will 10 people take to complete the same job?",
+    options: ["5", "7", "10", "12"],
+    answer: 0
+  },
+  {
+    q: "Statements: All fruits are sweet. Some sweets are chocolates. Conclusions: I. Some fruits are chocolates. II. All chocolates are fruits.",
+    options: ["Only I follows", "Only II follows", "Neither follows", "Both follow"],
+    answer: 2
+  },
+  {
+    q: "If North is 0°, East is 90°, South is 180°, and West is 270°, what is the direction at 135°?",
+    options: ["Southeast", "Southwest", "Northeast", "Northwest"],
+    answer: 0
+  },
+
+  {
+    q: "Read the passage: 'The Earth revolves around the Sun once every 365 days.' What does the word 'revolves' mean in this context?",
+    options: ["Rotates", "Moves around", "Stops", "Shines"],
+    answer: 1
+  },
+  {
+    q: "Read the passage: 'Water is essential for life. Without it, living beings cannot survive.' What is the main idea of the passage?",
+    options: ["Water is important for survival", "Water is dangerous", "Water is used for cleaning", "Water is not needed"],
+    answer: 0
+  },
+  {
+    q: "Read the passage: 'The library was silent except for the sound of turning pages.' What does this sentence suggest?",
+    options: ["The library was noisy", "People were reading quietly", "Books were being sold", "The library was closed"],
+    answer: 1
+  },
+  {
+    q: "Read the passage: 'The teacher praised the student for his hard work.' What does 'praised' mean?",
+    options: ["Scolded", "Appreciated", "Ignored", "Punished"],
+    answer: 1
+  },
+  {
+    q: "Read the passage: 'The sun sets in the west.' Which direction does the sun rise?",
+    options: ["North", "South", "East", "West"],
+    answer: 2
+  },
+
+  // Error Spotting
+  {
+    q: "Spot the error: 'She do not like apples.'",
+    options: ["She", "do", "not", "like"],
+    answer: 1
+  },
+  {
+    q: "Spot the error: 'He is senior than me.'",
+    options: ["He", "is", "senior", "than"],
+    answer: 3
+  },
+  {
+    q: "Spot the error: 'They goes to school every day.'",
+    options: ["They", "goes", "to", "school"],
+    answer: 1
+  },
+  {
+    q: "Spot the error: 'She have finished her homework.'",
+    options: ["She", "have", "finished", "homework"],
+    answer: 1
+  },
+  {
+    q: "Spot the error: 'He did not knew the answer.'",
+    options: ["He", "did", "not", "knew"],
+    answer: 3
+  },
+
+  // Sentence Correction
+  {
+    q: "Correct the sentence: 'She is more smarter than her sister.'",
+    options: ["She is smarter than her sister.", "She is more smart than her sister.", "She is most smarter than her sister.", "She is smarter more than her sister."],
+    answer: 0
+  },
+  {
+    q: "Correct the sentence: 'He did not went to school yesterday.'",
+    options: ["He did not go to school yesterday.", "He did not gone to school yesterday.", "He did not goes to school yesterday.", "He did not going to school yesterday."],
+    answer: 0
+  },
+  {
+    q: "Correct the sentence: 'She is the best of the two sisters.'",
+    options: ["She is better of the two sisters.", "She is best of the two sisters.", "She is better between the two sisters.", "She is best between the two sisters."],
+    answer: 0
+  },
+  {
+    q: "Correct the sentence: 'He is good in English.'",
+    options: ["He is good at English.", "He is good on English.", "He is good for English.", "He is good with English."],
+    answer: 0
+  },
+  {
+    q: "Correct the sentence: 'She is married with a doctor.'",
+    options: ["She is married to a doctor.", "She is married with doctor.", "She is married for a doctor.", "She is married by a doctor."],
+    answer: 0
+  },
+
+  // Para Jumbles
+  {
+    q: "Arrange the sentences: (A) He went to the market. (B) He bought some fruits. (C) He returned home. (D) He met his friend.",
+    options: ["A-D-B-C", "A-B-D-C", "A-C-B-D", "D-A-B-C"],
+    answer: 0
+  },
+  {
+    q: "Arrange the sentences: (A) The rain stopped. (B) We went out to play. (C) We were waiting for it to stop. (D) It was raining heavily.",
+    options: ["D-C-A-B", "C-D-A-B", "A-B-C-D", "D-A-C-B"],
+    answer: 0
+  },
+  {
+    q: "Arrange the sentences: (A) The bell rang. (B) The students entered the classroom. (C) The teacher started the lesson. (D) Everyone listened carefully.",
+    options: ["A-B-C-D", "B-A-C-D", "A-C-B-D", "C-A-B-D"],
+    answer: 0
+  },
+  {
+    q: "Arrange the sentences: (A) The sun rose. (B) Birds started chirping. (C) People woke up. (D) The city became lively.",
+    options: ["A-B-C-D", "B-A-C-D", "A-C-B-D", "C-A-B-D"],
+    answer: 0
+  },
+  {
+    q: "Arrange the sentences: (A) He opened the book. (B) He started reading. (C) He found it interesting. (D) He finished it quickly.",
+    options: ["A-B-C-D", "A-C-B-D", "B-A-C-D", "C-A-B-D"],
+    answer: 0
+  },
+
+  // Fill in the Blanks
+  {
+    q: "She was tired ______ she went to bed early.",
+    options: ["so", "because", "although", "but"],
+    answer: 0
+  },
+  {
+    q: "He is very good ______ mathematics.",
+    options: ["in", "at", "on", "for"],
+    answer: 1
+  },
+  {
+    q: "He sat ______ the chair.",
+    options: ["on", "in", "at", "over"],
+    answer: 0
+  },
+  {
+    q: "The cat jumped ______ the wall.",
+    options: ["on", "over", "in", "at"],
+    answer: 1
+  },
+  {
+    q: "She was ______ to hear the news of her success.",
+    options: ["delighted", "delight", "delighting", "delightful"],
+    answer: 0
+  },
+
+  // Synonyms & Antonyms
+  {
+    q: "Choose the synonym of 'Abundant'.",
+    options: ["Scarce", "Plentiful", "Limited", "Rare"],
+    answer: 1
+  },
+  {
+    q: "Choose the synonym of 'Candid'.",
+    options: ["Secretive", "Honest", "Silent", "Reserved"],
+    answer: 1
+  },
+  {
+    q: "Choose the antonym of 'Optimistic'.",
+    options: ["Hopeful", "Cheerful", "Pessimistic", "Positive"],
+    answer: 2
+  },
+  {
+    q: "Choose the antonym of 'Ancient'.",
+    options: ["Old", "Modern", "Historic", "Antique"],
+    answer: 1
+  },
+  {
+    q: "Choose the synonym of 'Brave'.",
+    options: ["Cowardly", "Fearless", "Weak", "Timid"],
+    answer: 1
+  }
+
+];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedAnswer = null;
+
+    function loadQuestion(index) {
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = "";
+      selectedAnswer = null;
+      const item = questions[index];
+      const qDiv = document.createElement("div");
+      qDiv.className = "question";
+      qDiv.innerHTML = `<p>${index + 1}. ${item.q}</p>`;
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "options";
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => {
+          selectedAnswer = i;
+          document.querySelectorAll(".options button").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        };
+        optsDiv.appendChild(btn);
+      });
+      qDiv.appendChild(optsDiv);
+      quizDiv.appendChild(qDiv);
+    }
+
+    function nextQuestion() {
+      if (selectedAnswer === null) {
+        alert("Please select an answer before proceeding!");
+        return;
+      }
+
+      // ✅ Correct logic: increment score only if selected answer matches correct one
+      if (selectedAnswer === questions[currentQuestion].answer) {
+        score++;
+      }
+
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion(currentQuestion);
+      } else {
+        const percentage = (score / questions.length) * 100;
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("result").innerText =
+          `Test Completed! You scored ${score} out of ${questions.length} (${percentage.toFixed(2)}%)`;
+      }
+    }
+
+    loadQuestion(currentQuestion);
+
+    let totalSeconds = 90 * 60; // 90 minutes in seconds
+  const timerDisplay = document.getElementById("timer");
+
+  function updateTimer() {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    timerDisplay.textContent = `Time Left: ${minutes}:${seconds < 10 ? "0" + seconds : seconds}`;
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerDisplay.textContent = "Time's Up!";
+      // Optional: disable quiz buttons or show result here
+    }
+    totalSeconds--;
+  }
+
+  // Start timer immediately when page loads
+  const timerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+  </script>
+</body>
+</html>
